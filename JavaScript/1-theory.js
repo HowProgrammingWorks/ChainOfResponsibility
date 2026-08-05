@@ -4,14 +4,14 @@ class AbstractHandler {
   constructor() {
     const proto = Object.getPrototypeOf(this);
     if (proto.constructor === AbstractHandler) {
-      throw new Error('Abstract class should not be instanciated');
+      throw new Error('Abstract class should not be instantiated');
     }
     this.next = null;
   }
 
   method(value) {
     const s = JSON.stringify({ method1: { value } });
-    throw new Error('Method is not implemented: ' + s);
+    throw new Error(`Method is not implemented: ${s}`);
   }
 }
 

@@ -26,7 +26,7 @@ class Server {
   }
 
   async request(req, res) {
-    const dirs = req.url.substring[1].split('/');
+    const dirs = req.url.substring(1).split('/');
     console.dir({ dirs });
     const current = this.routing;
     for (const dir of dirs) {
@@ -54,7 +54,7 @@ server.handler('/api', async (req, res) => {
 });
 
 server.handler('/api', async (req, res) => {
-  console.log('Remote address: ' + res.socket.remoteAddress);
+  console.log(`Remote address: ${res.socket.remoteAddress}`);
   res.end('It works!');
 });
 
